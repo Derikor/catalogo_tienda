@@ -1,114 +1,146 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Su Tienda Preferida Flor - Lista de Precios</title>
-  <link rel="stylesheet" href="/css/styles.css" />
-</head>
-<body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <h1>Su Tienda Preferida Flor</h1>
-        <span>Consulta de precios</span>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Su Tienda Preferida Flor - Lista de Precios</title>
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#0b4ea2" />
+    <link rel="apple-touch-icon" href="/img/icono-tienda.png" />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <h1>Su Tienda Preferida Flor</h1>
+          <span>Consulta de precios</span>
+        </div>
+        <button id="btnAdmin" type="button" class="btn-admin">Admin</button>
       </div>
-      <button id="btnAdmin" type="button" class="btn-admin">Admin</button>
-    </div>
 
-    <div class="filtros">
-      <input
-        type="search"
-        id="buscador"
-        placeholder="Buscar producto (ej. arroz, aceite, pil, agua)..."
-        autocomplete="off"
-      />
-      <select id="filtroCategoria" aria-label="Filtrar por categoría">
-        <option value="Todas">Todas las categorías</option>
-        <option value="Snacks y Galletas">Snacks y Galletas</option>
-        <option value="Bebidas">Bebidas</option>
-        <option value="Abarrotes">Abarrotes</option>
-        <option value="Panadería">Panadería</option>
-        <option value="Lácteos">Lácteos</option>
-        <option value="Limpieza">Limpieza</option>
-      </select>
-    </div>
-  </header>
-
-  <main class="contenedor">
-    <!-- Top 10 productos más buscados -->
-    <section id="seccionTop10" class="top10-box oculto">
-      <div class="top10-header">
-        <h2>10 más buscados</h2>
-        <span>Toca para ver precio</span>
-      </div>
-      <div id="listaTop10" class="top10-lista"></div>
-    </section>
-
-    <p id="contadorResultados" class="contador">Cargando productos...</p>
-    <section id="gridProductos" class="grid-productos"></section>
-  </main>
-
-  <!-- Modal Login Admin -->
-  <div id="modalLogin" class="modal oculto">
-    <div class="modal-box">
-      <h2>Acceso Administrador</h2>
-      <p class="subtexto">Ingresa la contraseña para editar precios o imágenes.</p>
-      <input type="password" id="inputPassword" placeholder="Contraseña" />
-      <p id="errorLogin" class="error-texto oculto"></p>
-      <div class="modal-acciones">
-        <button type="button" id="btnCancelarLogin" class="btn-secundario">Cancelar</button>
-        <button type="button" id="btnConfirmarLogin" class="btn-primario">Entrar</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Crear / Editar Producto -->
-  <div id="modalProducto" class="modal oculto">
-    <div class="modal-box">
-      <h2 id="tituloModalProducto">Nuevo Producto</h2>
-      <form id="formProducto">
-        <input type="hidden" id="prodId" />
-
-        <label for="prodNombre">Nombre del producto</label>
-        <input type="text" id="prodNombre" required placeholder="Ej. Azúcar 1 kg" />
-
-        <label for="prodCategoria">Categoría</label>
-        <select id="prodCategoria" required>
-          <option value="Abarrotes">Abarrotes</option>
+      <div class="filtros">
+        <input
+          type="search"
+          id="buscador"
+          placeholder="Buscar producto (ej. arroz, aceite, pil, agua)..."
+          autocomplete="off"
+        />
+        <select id="filtroCategoria" aria-label="Filtrar por categoría">
+          <option value="Todas">Todas las categorías</option>
+          <option value="Snacks y Galletas">Snacks y Galletas</option>
           <option value="Bebidas">Bebidas</option>
+          <option value="Abarrotes">Abarrotes</option>
+          <option value="Panadería">Panadería</option>
           <option value="Lácteos">Lácteos</option>
           <option value="Limpieza">Limpieza</option>
-          <option value="Snacks y Galletas">Snacks y Galletas</option>
-          <option value="Panadería">Panadería</option>
         </select>
+      </div>
+    </header>
 
-        <label for="prodPrecio">Precio (Bs.)</label>
-        <input type="number" id="prodPrecio" step="0.10" min="0" required placeholder="0.00" />
-
-        <label for="prodPrecioPaquete">Precio por paquete (opcional - Bs.)</label>
-        <input
-          type="number"
-          id="prodPrecioPaquete"
-          step="0.10"
-          min="0"
-          placeholder="Ej. 78.00 (dejar vacío si no aplica)"
-        />
-
-        <label for="prodImagenFile">Subir imagen (celular o PC)</label>
-        <input type="file" id="prodImagenFile" accept="image/*" />
-
-        <label for="prodImagenUrl">O pegar enlace de imagen (opcional)</label>
-        <input type="url" id="prodImagenUrl" placeholder="https://..." />
-
-        <div class="modal-acciones">
-          <button type="button" id="btnCancelarProd" class="btn-secundario">Cancelar</button>
-          <button type="submit" id="btnGuardarProd" class="btn-primario">Guardar</button>
+    <main class="contenedor">
+      <!-- Top 10 productos más buscados -->
+      <section id="seccionTop10" class="top10-box oculto">
+        <div class="top10-header">
+          <h2>10 más buscados</h2>
+          <span>Toca para ver precio</span>
         </div>
-      </form>
-    </div>
-  </div>
+        <div id="listaTop10" class="top10-lista"></div>
+      </section>
 
-  <script src="/js/app.js"></script>
-</body>
+      <p id="contadorResultados" class="contador">Cargando productos...</p>
+      <section id="gridProductos" class="grid-productos"></section>
+    </main>
+
+    <!-- Modal Login Admin -->
+    <div id="modalLogin" class="modal oculto">
+      <div class="modal-box">
+        <h2>Acceso Administrador</h2>
+        <p class="subtexto">
+          Ingresa la contraseña para editar precios o imágenes.
+        </p>
+        <input type="password" id="inputPassword" placeholder="Contraseña" />
+        <p id="errorLogin" class="error-texto oculto"></p>
+        <div class="modal-acciones">
+          <button type="button" id="btnCancelarLogin" class="btn-secundario">
+            Cancelar
+          </button>
+          <button type="button" id="btnConfirmarLogin" class="btn-primario">
+            Entrar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Crear / Editar Producto -->
+    <div id="modalProducto" class="modal oculto">
+      <div class="modal-box">
+        <h2 id="tituloModalProducto">Nuevo Producto</h2>
+        <form id="formProducto">
+          <input type="hidden" id="prodId" />
+
+          <label for="prodNombre">Nombre del producto</label>
+          <input
+            type="text"
+            id="prodNombre"
+            required
+            placeholder="Ej. Azúcar 1 kg"
+          />
+
+          <label for="prodCategoria">Categoría</label>
+          <select id="prodCategoria" required>
+            <option value="Abarrotes">Abarrotes</option>
+            <option value="Bebidas">Bebidas</option>
+            <option value="Lácteos">Lácteos</option>
+            <option value="Limpieza">Limpieza</option>
+            <option value="Snacks y Galletas">Snacks y Galletas</option>
+            <option value="Panadería">Panadería</option>
+          </select>
+
+          <label for="prodPrecio">Precio (Bs.)</label>
+          <input
+            type="number"
+            id="prodPrecio"
+            step="0.10"
+            min="0"
+            required
+            placeholder="0.00"
+          />
+
+          <label for="prodPrecioPaquete"
+            >Precio por paquete (opcional - Bs.)</label
+          >
+          <input
+            type="number"
+            id="prodPrecioPaquete"
+            step="0.10"
+            min="0"
+            placeholder="Ej. 78.00 (dejar vacío si no aplica)"
+          />
+
+          <label for="prodImagenFile">Subir imagen (celular o PC)</label>
+          <input type="file" id="prodImagenFile" accept="image/*" />
+
+          <label for="prodImagenUrl">O pegar enlace de imagen (opcional)</label>
+          <input type="url" id="prodImagenUrl" placeholder="https://..." />
+
+          <div class="modal-acciones">
+            <button type="button" id="btnCancelarProd" class="btn-secundario">
+              Cancelar
+            </button>
+            <button type="submit" id="btnGuardarProd" class="btn-primario">
+              Guardar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("/sw.js");
+      }
+    </script>
+  </body>
 </html>

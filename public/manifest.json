@@ -1,0 +1,22 @@
+{
+  "name": "Su Tienda Preferida Flor",
+  "short_name": "Tienda Flor",
+  "description": "Catálogo y consulta de precios - Su Tienda Preferida Flor",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#083875",
+  "theme_color": "#0b4ea2",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/img/icono-tienda.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/img/icono-tienda.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
