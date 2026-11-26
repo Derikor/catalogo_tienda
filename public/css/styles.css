@@ -107,6 +107,116 @@ body {
   padding: 0 12px;
 }
 
+/* Carrusel pequeño y compacto de categorías con imágenes */
+.categorias-visual-box {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(8, 56, 117, 0.08);
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.categorias-visual-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.categorias-visual-header h2 {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--primario-oscuro);
+}
+
+.categorias-visual-header span {
+  font-size: 0.74rem;
+  color: var(--texto-suave);
+}
+
+.categorias-visual-lista {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.categorias-visual-lista .btn-visual-cat {
+  flex: 0 0 78px;
+  width: 78px;
+  max-width: 78px;
+  background: transparent;
+  border: none;
+  padding: 2px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  transition: transform 0.15s ease;
+}
+
+.categorias-visual-lista .btn-visual-cat:active {
+  transform: scale(0.92);
+}
+
+.categorias-visual-lista .cat-img-wrapper {
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  min-height: 52px;
+  max-width: 52px;
+  max-height: 52px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #bfdbfe;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(8, 56, 117, 0.08);
+}
+
+.categorias-visual-lista .cat-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.categorias-visual-lista .btn-visual-cat span {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--texto);
+  text-align: center;
+  line-height: 1.15;
+  word-break: break-word;
+}
+
+.categorias-visual-lista .btn-visual-cat:hover .cat-img-wrapper,
+.categorias-visual-lista .btn-visual-cat.activo .cat-img-wrapper {
+  border-color: var(--primario);
+  background: #eff6ff;
+  box-shadow: 0 0 0 2px rgba(11, 78, 162, 0.22);
+}
+
+.categorias-visual-lista .btn-visual-cat.activo span {
+  color: var(--primario-oscuro);
+  font-weight: 800;
+}
+
 /* Top 10 productos más buscados */
 .top10-box {
   background: rgba(255, 255, 255, 0.92);

@@ -1,10 +1,10 @@
 let productos = [];
 let adminPassword = '';
+let categoriaActiva = 'Todas';
 const STORAGE_BUSQUEDAS = 'tienda_flor_top_buscados_v1';
 
 const gridProductos = document.getElementById('gridProductos');
 const buscador = document.getElementById('buscador');
-const filtroCategoria = document.getElementById('filtroCategoria');
 const contadorResultados = document.getElementById('contadorResultados');
 const btnAdmin = document.getElementById('btnAdmin');
 const seccionTop10 = document.getElementById('seccionTop10');
@@ -20,6 +20,14 @@ function normalizar(texto) {
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '');
+}
+
+function sincronizarCategoriasVisuales() {
+  const actualNorm = normalizar(categoriaActiva);
+  document.querySelectorAll('.btn-visual-cat').forEach((btn) => {
+    const btnNorm = normalizar(btn.getAttribute('data-categoria'));
+    btn.classList.toggle('activo', btnNorm === actualNorm);
+  });
 }
 
 function obtenerConteoBusquedas() {
@@ -87,7 +95,8 @@ function renderizarTop10() {
     chip.addEventListener('click', () => {
       registrarBusquedaProducto(prod.id);
       buscador.value = prod.nombre;
-      filtroCategoria.value = 'Todas';
+      categoriaActiva = 'Todas';
+      sincronizarCategoriasVisuales();
       renderizarProductos(false);
     });
     listaTop10.appendChild(chip);
@@ -99,6 +108,7 @@ async function cargarProductos() {
     const res = await fetch('/api/productos');
     if (!res.ok) throw new Error('Error al consultar');
     productos = await res.json();
+    sincronizarCategoriasVisuales();
     renderizarTop10();
     renderizarProductos(false);
   } catch (err) {
@@ -109,11 +119,11 @@ async function cargarProductos() {
 function renderizarProductos(esBusquedaManual = false) {
   const textoLimpio = buscador.value.trim();
   const texto = normalizar(textoLimpio);
-  const cat = filtroCategoria.value;
+  const catNorm = normalizar(categoriaActiva);
 
   const filtrados = productos.filter((p) => {
-    const coincideTexto = normalizar(p.nombre).includes(texto);
-    const coincideCat = cat === 'Todas' || normalizar(p.categoria) === normalizar(cat);
+    const coincideTexto = !texto || normalizar(p.nombre).includes(texto);
+    const coincideCat = catNorm === 'todas' || normalizar(p.categoria) === catNorm;
     return coincideTexto && coincideCat;
   });
 
@@ -188,8 +198,32 @@ function renderizarProductos(esBusquedaManual = false) {
   });
 }
 
-buscador.addEventListener('input', () => renderizarProductos(true));
-filtroCategoria.addEventListener('change', () => renderizarProductos(false));
+buscador.addEventListener('input', () => {
+  // Al usar el buscador, buscar en todas las categorías para no bloquear resultados
+  if (normalizar(categoriaActiva) !== 'todas') {
+    categoriaActiva = 'Todas';
+    sincronizarCategoriasVisuales();
+  }
+  renderizarProductos(true);
+});
+
+document.querySelectorAll('.btn-visual-cat').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const categoriaSeleccionada = btn.getAttribute('data-categoria') || 'Todas';
+    const catNorm = normalizar(categoriaSeleccionada);
+
+    if (catNorm === 'todas' || normalizar(categoriaActiva) === catNorm) {
+      categoriaActiva = 'Todas';
+    } else {
+      categoriaActiva = categoriaSeleccionada;
+      buscador.value = '';
+    }
+
+    sincronizarCategoriasVisuales();
+    renderizarProductos(false);
+    contadorResultados.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+});
 
 btnAdmin.addEventListener('click', () => {
   if (adminPassword) {

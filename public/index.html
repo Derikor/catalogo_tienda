@@ -26,19 +26,68 @@
           placeholder="Buscar producto (ej. arroz, aceite, pil, agua)..."
           autocomplete="off"
         />
-        <select id="filtroCategoria" aria-label="Filtrar por categoría">
-          <option value="Todas">Todas las categorías</option>
-          <option value="Snacks y Galletas">Snacks y Galletas</option>
-          <option value="Bebidas">Bebidas</option>
-          <option value="Abarrotes">Abarrotes</option>
-          <option value="Panadería">Panadería</option>
-          <option value="Lácteos">Lácteos</option>
-          <option value="Limpieza">Limpieza</option>
-        </select>
       </div>
     </header>
 
     <main class="contenedor">
+      <!-- Menú visual de categorías con imágenes -->
+      <section class="categorias-visual-box" aria-label="Categorías rápidas">
+        <div class="categorias-visual-header">
+          <h2>Explorar por categorías</h2>
+          <span>Toca una imagen para filtrar</span>
+        </div>
+        <div class="categorias-visual-lista">
+          <button type="button" class="btn-visual-cat activo" data-categoria="Todas">
+            <div class="cat-img-wrapper">
+              <img src="/img/icono-tienda.png" alt="Todas las categorías" />
+            </div>
+            <span>Todas</span>
+          </button>
+
+          <button type="button" class="btn-visual-cat" data-categoria="Abarrotes">
+            <div class="cat-img-wrapper">
+              <img src="/img/cat-abarrotes.png" alt="Abarrotes" />
+            </div>
+            <span>Abarrotes</span>
+          </button>
+
+          <button type="button" class="btn-visual-cat" data-categoria="Panadería">
+            <div class="cat-img-wrapper">
+              <img src="/img/cat-panaderia.png" alt="Panetón y Panadería" />
+            </div>
+            <span>Panetón y Panadería</span>
+          </button>
+
+          <button type="button" class="btn-visual-cat" data-categoria="Snacks y Galletas">
+            <div class="cat-img-wrapper">
+              <img src="/img/cat-snacks.png" alt="Snacks y Galletas" />
+            </div>
+            <span>Snacks y Galletas</span>
+          </button>
+
+          <button type="button" class="btn-visual-cat" data-categoria="Bebidas">
+            <div class="cat-img-wrapper">
+              <img src="/img/cat-bebidas.png" alt="Bebidas" />
+            </div>
+            <span>Bebidas</span>
+          </button>
+
+          <button type="button" class="btn-visual-cat" data-categoria="Lácteos">
+            <div class="cat-img-wrapper">
+              <img src="/img/cat-lacteos.png" alt="Lácteos" />
+            </div>
+            <span>Lácteos</span>
+          </button>
+
+          <button type="button" class="btn-visual-cat" data-categoria="Limpieza">
+            <div class="cat-img-wrapper">
+              <img src="/img/cat-limpieza.png" alt="Limpieza" />
+            </div>
+            <span>Limpieza</span>
+          </button>
+        </div>
+      </section>
+
       <!-- Top 10 productos más buscados -->
       <section id="seccionTop10" class="top10-box oculto">
         <div class="top10-header">
@@ -90,11 +139,11 @@
           <label for="prodCategoria">Categoría</label>
           <select id="prodCategoria" required>
             <option value="Abarrotes">Abarrotes</option>
+            <option value="Panadería">Panetón y Panaderia</option>
+            <option value="Snacks y Galletas">Snacks y Galletas</option>
             <option value="Bebidas">Bebidas</option>
             <option value="Lácteos">Lácteos</option>
             <option value="Limpieza">Limpieza</option>
-            <option value="Snacks y Galletas">Snacks y Galletas</option>
-            <option value="Panadería">Panadería</option>
           </select>
 
           <label for="prodPrecio">Precio (Bs.)</label>
