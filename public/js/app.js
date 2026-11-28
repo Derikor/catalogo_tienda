@@ -207,6 +207,14 @@ buscador.addEventListener('input', () => {
   renderizarProductos(true);
 });
 
+buscador.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    renderizarProductos(true);
+    buscador.blur(); // Cierra el teclado en el celular
+  }
+});
+
 document.querySelectorAll('.btn-visual-cat').forEach((btn) => {
   btn.addEventListener('click', () => {
     const categoriaSeleccionada = btn.getAttribute('data-categoria') || 'Todas';
