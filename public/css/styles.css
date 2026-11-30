@@ -107,17 +107,26 @@ body {
   padding: 0 12px;
 }
 
-/* Carrusel pequeño y compacto de categorías con imágenes */
+/* Carrusel pequeño y compacto de categorías con imágenes pegado al deslizar */
 .categorias-visual-box {
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(4px);
+  position: sticky;
+  top: 102px;
+  z-index: 15;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(6px);
   border: 1px solid var(--borde);
   border-radius: 12px;
-  padding: 10px 12px;
+  padding: 8px 10px;
   margin-bottom: 12px;
-  box-shadow: 0 2px 8px rgba(8, 56, 117, 0.08);
+  box-shadow: 0 4px 12px rgba(8, 56, 117, 0.12);
   max-width: 100%;
   overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .categorias-visual-box {
+    top: 68px;
+  }
 }
 
 .categorias-visual-header {

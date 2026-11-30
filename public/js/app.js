@@ -2,6 +2,7 @@ let productos = [];
 let adminPassword = '';
 let categoriaActiva = 'Todas';
 const STORAGE_BUSQUEDAS = 'tienda_flor_top_buscados_v1';
+const STORAGE_PRODUCTOS_CACHE = 'tienda_flor_productos_cache_v1';
 
 const gridProductos = document.getElementById('gridProductos');
 const buscador = document.getElementById('buscador');
@@ -108,10 +109,30 @@ async function cargarProductos() {
     const res = await fetch('/api/productos');
     if (!res.ok) throw new Error('Error al consultar');
     productos = await res.json();
+
+    try {
+      localStorage.setItem(STORAGE_PRODUCTOS_CACHE, JSON.stringify(productos));
+    } catch {
+      // Ignorar si el almacenamiento local está lleno o restringido
+    }
+
     sincronizarCategoriasVisuales();
     renderizarTop10();
     renderizarProductos(false);
   } catch (err) {
+    try {
+      const respaldo = localStorage.getItem(STORAGE_PRODUCTOS_CACHE);
+      if (respaldo) {
+        productos = JSON.parse(respaldo);
+        sincronizarCategoriasVisuales();
+        renderizarTop10();
+        renderizarProductos(false);
+        contadorResultados.textContent += ' (copia guardada sin conexión)';
+        return;
+      }
+    } catch {
+      // Ignorar error de lectura de respaldo
+    }
     contadorResultados.textContent = 'No se pudieron cargar los productos.';
   }
 }
